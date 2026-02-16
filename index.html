@@ -1,0 +1,2090 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>شركة الإمام لقطع غيار الاجهزه </title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --gold: #d4af37;
+            --glass: rgba(255, 255, 255, 0.03);
+            --border: rgba(212, 175, 55, 0.3);
+            --bg-color: radial-gradient(circle at center, #001233 0%, #000105 100%);
+            --text-color: #fff;
+        }
+
+        body.light-mode {
+            --bg-color: #f4f4f4;
+            --text-color: #1a1a1a;
+            --glass: rgba(0, 0, 0, 0.05);
+            --border: rgba(184, 134, 11, 0.4);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0; 
+            padding: 0;
+            font-family: 'Cairo', sans-serif;
+            background: var(--bg-color);
+            color: var(--text-color); 
+            text-align: center; 
+            overflow-x: hidden;
+            transition: 0.5s;
+        }
+
+        .page-content { display: none; }
+        .page-content.active { display: block; animation: fadeIn 0.5s ease; }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+        .theme-toggle {
+            position: fixed; 
+            top: 15px; 
+            left: 15px; 
+            z-index: 1001;
+            background: var(--glass); 
+            border: 1px solid var(--gold);
+            border-radius: 50%; 
+            width: 45px; 
+            height: 45px; 
+            cursor: pointer;
+            color: var(--gold); 
+            font-size: 1.2rem; 
+            display: flex; 
+            align-items: center; 
+            justify-content: center;
+            transition: 0.3s;
+        }
+        .theme-toggle:hover { transform: scale(1.1); background: var(--gold); color: #000; }
+
+        .lang-toggle {
+            position: fixed; 
+            top: 15px; 
+            left: 70px; 
+            z-index: 1001;
+            background: var(--glass); 
+            border: 1px solid var(--gold);
+            border-radius: 20px; 
+            height: 45px; 
+            padding: 0 12px; 
+            cursor: pointer;
+            color: var(--gold); 
+            font-weight: bold; 
+            font-family: 'Cairo';
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+            transition: 0.3s;
+            font-size: 0.9rem;
+        }
+        .lang-toggle:hover { transform: scale(1.05); background: var(--gold); color: #000; }
+
+        .back-to-main {
+            position: fixed; 
+            bottom: 20px; 
+            right: 20px; 
+            z-index: 1001;
+            background: var(--glass); 
+            border: 2px solid var(--gold);
+            border-radius: 50%; 
+            width: 50px; 
+            height: 50px; 
+            cursor: pointer;
+            color: var(--gold); 
+            font-size: 1.5rem; 
+            display: none; 
+            align-items: center; 
+            justify-content: center; 
+            transition: 0.4s;
+            box-shadow: 0 0 15px rgba(212, 175, 55, 0.3); 
+            backdrop-filter: blur(10px);
+        }
+        .back-to-main:hover { background: var(--gold); color: #000; transform: scale(1.1); }
+
+        .cursor-glow {
+            position: fixed; 
+            width: 300px; 
+            height: 300px;
+            background: radial-gradient(circle, rgba(212, 175, 55, 0.05) 0%, transparent 70%);
+            border-radius: 50%; 
+            pointer-events: none; 
+            z-index: 0;
+            transform: translate(-50%, -50%);
+            display: none; /* Hidden on mobile */
+        }
+
+        @media (min-width: 768px) {
+            .cursor-glow { display: block; }
+        }
+
+        .stars-container { 
+            position: fixed; 
+            top: 0; 
+            left: 0; 
+            width: 100%; 
+            height: 100%; 
+            z-index: -1; 
+        }
+
+        .ticker-wrap {
+            width: 100%; 
+            background: rgba(212, 175, 55, 0.1);
+            backdrop-filter: blur(5px); 
+            border-bottom: 1px solid var(--border);
+            overflow: hidden; 
+            white-space: nowrap; 
+            padding: 8px 0;
+        }
+        .ticker-item {
+            display: inline-block; 
+            padding: 0 30px; 
+            font-size: 0.8rem;
+            color: var(--gold); 
+            animation: ticker 20s linear infinite;
+        }
+
+        .promo-bar {
+            background: linear-gradient(90deg, transparent, var(--gold), transparent);
+            color: #000; 
+            font-weight: bold; 
+            padding: 5px 10px; 
+            font-size: 0.75rem;
+            margin-bottom: 10px; 
+            box-shadow: 0 0 20px rgba(212, 175, 55, 0.2);
+        }
+
+        header { padding: 20px 15px; }
+
+        /* Landing Page Styles */
+        .landing-hero {
+            padding: 20px 15px 40px;
+        }
+
+        /* Team Compact Section */
+        .team-compact-section {
+            max-width: 900px;
+            margin: 20px auto 30px;
+            padding: 0 15px;
+        }
+
+        .team-compact-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 15px;
+        }
+
+        @media (min-width: 640px) {
+            .team-compact-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        .team-compact-card {
+            background: var(--glass);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--border);
+            border-radius: 15px;
+            padding: 15px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            transition: 0.4s;
+            opacity: 0;
+            transform: translateX(-20px);
+        }
+
+        .team-compact-card.reveal {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .team-compact-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--gold);
+            box-shadow: 0 10px 30px rgba(212, 175, 55, 0.3);
+        }
+
+        .team-compact-img {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid var(--gold);
+            box-shadow: 0 0 15px rgba(212, 175, 55, 0.4);
+            flex-shrink: 0;
+        }
+
+        .team-compact-info {
+            flex: 1;
+            text-align: right;
+        }
+
+        .team-compact-info h3 {
+            font-size: 1rem;
+            margin-bottom: 5px;
+            color: var(--text-color);
+        }
+
+        .team-compact-info p {
+            font-size: 0.8rem;
+            color: #94a3b8;
+            margin-bottom: 8px;
+        }
+
+        .team-badge {
+            display: inline-block;
+            background: rgba(212, 175, 55, 0.15);
+            border: 1px solid var(--gold);
+            border-radius: 50px;
+            padding: 4px 10px;
+            font-size: 0.7rem;
+            color: var(--gold);
+        }
+
+        .team-badge i {
+            margin-left: 5px;
+        }
+
+        /* Brands Ticker */
+        .brands-ticker-section {
+            margin: 30px auto;
+            padding: 15px 0;
+            background: rgba(212, 175, 55, 0.05);
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .brands-ticker-wrap {
+            overflow: hidden;
+            position: relative;
+            margin-top: 15px;
+        }
+
+        .brands-ticker-content {
+            display: flex;
+            gap: 40px;
+            animation: scroll-brands 30s linear infinite;
+            white-space: nowrap;
+        }
+
+        .brand-item {
+            font-size: 1rem;
+            font-weight: bold;
+            color: var(--gold);
+            text-shadow: 0 0 10px rgba(212, 175, 55, 0.3);
+        }
+
+        @keyframes scroll-brands {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        .brands-ticker-wrap:hover .brands-ticker-content {
+            animation-play-state: paused;
+        }
+
+        /* Contact Buttons */
+        .contact-buttons {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin: 15px 0;
+        }
+
+        .contact-btn {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 20px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: 0.3s;
+            border: 2px solid;
+            font-size: 0.9rem;
+        }
+
+        .phone-btn {
+            background: var(--glass);
+            color: var(--gold);
+            border-color: var(--gold);
+        }
+
+        .phone-btn:hover {
+            background: var(--gold);
+            color: #000;
+            transform: scale(1.05);
+        }
+
+        .whatsapp-btn {
+            background: #25d366;
+            color: white;
+            border-color: #25d366;
+        }
+
+        .whatsapp-btn:hover {
+            background: #128c7e;
+            transform: scale(1.05);
+        }
+
+        .working-hours {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #94a3b8;
+            font-size: 0.8rem;
+            margin-top: 12px;
+        }
+
+        /* Compact Info Bar */
+        .compact-info-bar {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin: 30px auto 20px;
+            padding: 0 15px;
+            max-width: 800px;
+        }
+
+        .info-item {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            padding: 8px 15px;
+            background: var(--glass);
+            border: 1px solid var(--border);
+            border-radius: 50px;
+            cursor: pointer;
+            transition: 0.3s;
+            font-size: 0.8rem;
+        }
+
+        .info-item:hover {
+            border-color: var(--gold);
+            background: rgba(212, 175, 55, 0.1);
+            transform: translateY(-3px);
+        }
+
+        .info-item i {
+            color: var(--gold);
+            font-size: 0.9rem;
+        }
+
+        /* Social Links Compact */
+        .social-links-compact {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            margin: 25px auto 15px;
+            padding: 15px;
+        }
+
+        .social-links-compact a {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+            color: var(--gold);
+            border: 2px solid var(--gold);
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .social-links-compact a:hover {
+            background: var(--gold);
+            color: #000;
+            transform: scale(1.1);
+        }
+
+        /* Main Actions */
+        .landing-main-actions {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 20px;
+            max-width: 1000px;
+            margin: 0 auto 40px;
+            padding: 0 15px;
+        }
+
+        @media (min-width: 640px) {
+            .landing-main-actions {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        .action-card {
+            background: var(--glass);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 25px 20px;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .action-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 100px;
+            height: 100px;
+            background: radial-gradient(circle, rgba(212, 175, 55, 0.1), transparent);
+            border-radius: 50%;
+            transform: translate(30%, -30%);
+            transition: 0.4s;
+        }
+
+        .action-card:hover::before {
+            transform: translate(20%, -20%) scale(1.2);
+        }
+
+        .action-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--gold);
+            box-shadow: 0 15px 40px rgba(212, 175, 55, 0.3);
+        }
+
+        .action-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--gold), #c89d2e);
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            color: #000;
+            margin: 0 auto 15px;
+            transition: 0.4s;
+        }
+
+        .action-card:hover .action-icon {
+            transform: rotateY(360deg) scale(1.1);
+        }
+
+        .action-card h3 {
+            font-size: 1.2rem;
+            margin-bottom: 8px;
+            color: var(--text-color);
+        }
+
+        .action-card p {
+            color: #94a3b8;
+            font-size: 0.85rem;
+            margin-bottom: 15px;
+        }
+
+        .action-arrow {
+            position: absolute;
+            bottom: 15px;
+            left: 15px;
+            color: var(--gold);
+            font-size: 1.2rem;
+            opacity: 0;
+            transform: translateX(-10px);
+            transition: 0.4s;
+        }
+
+        .action-card:hover .action-arrow {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        h1 {
+            font-size: clamp(1.5rem, 5vw, 2.5rem); 
+            margin-bottom: 20px;
+            background: linear-gradient(90deg, var(--gold), var(--text-color), var(--gold));
+            -webkit-background-clip: text; 
+            -webkit-text-fill-color: transparent;
+            animation: shine 3s infinite linear;
+            padding: 0 15px;
+        }
+
+        h2 {
+            font-size: clamp(1.2rem, 4vw, 1.8rem);
+            padding: 0 15px;
+        }
+
+        .hero-card {
+            display: flex; 
+            flex-direction: column; 
+            align-items: center; 
+            gap: 12px;
+            max-width: 650px; 
+            margin: 0 auto; 
+            padding: 20px 15px;
+            background: var(--glass); 
+            backdrop-filter: blur(20px);
+            border-radius: 25px; 
+            border: 1px solid var(--border);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.6);
+        }
+
+        .name-main { 
+            font-size: clamp(1.5rem, 4vw, 2.2rem); 
+            font-weight: 900; 
+        }
+        .name-son { 
+            font-size: clamp(1rem, 3vw, 1.4rem); 
+            color: #cbd5e1; 
+        }
+        
+        .address-tag {
+            background: rgba(212, 175, 55, 0.1); 
+            padding: 6px 20px;
+            border-radius: 50px; 
+            border: 1px solid var(--gold);
+            font-size: 0.85rem; 
+            color: var(--gold);
+            animation: float 3s ease-in-out infinite; 
+            display: inline-block; 
+            margin: 5px;
+        }
+
+        .service-pill {
+            margin-top: 8px; 
+            padding: 10px 25px;
+            border: 1px solid var(--gold); 
+            border-radius: 50px;
+            font-weight: bold; 
+            color: var(--gold); 
+            animation: pulse-glow 2s infinite;
+            font-size: 0.85rem;
+        }
+
+        .gallery {
+            display: grid; 
+            grid-template-columns: 1fr;
+            gap: 20px; 
+            padding: 20px 15px; 
+            max-width: 1300px; 
+            margin: 0 auto;
+        }
+
+        @media (min-width: 640px) {
+            .gallery {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (min-width: 768px) {
+            .gallery {
+                grid-template-columns: repeat(3, 1fr);
+                gap: 25px;
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .gallery {
+                grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+                gap: 30px;
+            }
+        }
+
+        .glass-card {
+            background: var(--glass); 
+            border-radius: 20px; 
+            padding: 20px;
+            border: 1px solid rgba(255,255,255,0.05); 
+            transition: 0.5s; 
+            cursor: pointer;
+            position: relative; 
+            overflow: hidden; 
+            opacity: 0; 
+            transform: translateY(30px);
+        }
+
+        .glass-card.reveal { 
+            opacity: 1; 
+            transform: translateY(0); 
+        }
+
+        .glass-card::after {
+            content: ''; 
+            position: absolute; 
+            top: -50%; 
+            left: -150%; 
+            width: 100%; 
+            height: 200%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transform: rotate(45deg); 
+            animation: sheen 4s infinite;
+        }
+
+        .glass-card:hover { 
+            transform: scale(1.03) translateY(-5px); 
+            border-color: var(--gold); 
+            box-shadow: 0 10px 25px rgba(212, 175, 55, 0.2);
+        }
+
+        .glass-card:hover i { 
+            animation: spin 0.8s ease-in-out; 
+        }
+        
+        @keyframes spin { 
+            0% { transform: rotate(0deg); } 
+            100% { transform: rotate(360deg); } 
+        }
+
+        .glass-card i {
+            font-size: 2.5rem;
+        }
+
+        .glass-card p {
+            font-size: 0.95rem;
+            margin-top: 10px;
+        }
+
+        .faq-section { 
+            max-width: 800px; 
+            margin: 30px auto; 
+            padding: 0 15px; 
+        }
+        
+        .form-input {
+            width: 100%; 
+            padding: 10px; 
+            margin: 8px 0; 
+            border-radius: 10px;
+            border: 1px solid var(--border); 
+            background: rgba(0,0,0,0.1);
+            color: var(--text-color); 
+            font-family: 'Cairo'; 
+            outline: none; 
+            box-sizing: border-box;
+            font-size: 0.9rem;
+        }
+
+        .trouble-btn {
+            background: var(--glass); 
+            border: 1px solid var(--border);
+            color: var(--text-color); 
+            padding: 6px 12px; 
+            border-radius: 20px;
+            cursor: pointer; 
+            font-size: 0.75rem; 
+            transition: 0.3s; 
+            margin: 4px;
+        }
+        .trouble-btn:hover { 
+            border-color: var(--gold); 
+            background: rgba(212, 175, 55, 0.1); 
+        }
+        .trouble-btn.selected { 
+            background: var(--gold); 
+            color: #000; 
+            font-weight: bold; 
+        }
+
+        .status-box {
+            display: none; 
+            margin-top: 15px; 
+            padding: 15px; 
+            border-radius: 12px;
+            background: rgba(212, 175, 55, 0.1); 
+            border: 1px solid var(--gold);
+            font-weight: bold;
+            font-size: 0.9rem;
+        }
+
+        .phone-frame {
+            display: flex; 
+            align-items: center; 
+            justify-content: center;
+            gap: 10px; 
+            width: 100%; 
+            max-width: 350px; 
+            padding: 10px 18px;
+            background: rgba(255, 255, 255, 0.05); 
+            border: 1px solid var(--gold);
+            border-radius: 50px; 
+            text-decoration: none; 
+            color: var(--text-color);
+            transition: 0.4s; 
+            font-weight: bold; 
+            margin: 0 auto; 
+            cursor: pointer;
+            font-size: 0.9rem;
+        }
+        .phone-frame:hover { 
+            background: var(--gold); 
+            color: #000; 
+            transform: scale(1.05); 
+            box-shadow: 0 0 20px var(--gold);
+        }
+
+        .whatsapp-float {
+            position: fixed; 
+            bottom: 20px; 
+            left: 20px; 
+            background: #25d366;
+            width: 55px; 
+            height: 55px; 
+            border-radius: 50%; 
+            display: flex;
+            justify-content: center; 
+            align-items: center; 
+            font-size: 28px;
+            z-index: 1000; 
+            animation: whatsapp-pulse 2s infinite; 
+            color: white; 
+            text-decoration: none;
+            box-shadow: 0 4px 12px rgba(37, 211, 102, 0.4);
+        }
+
+        .cart-badge {
+            position: absolute; 
+            top: -5px; 
+            right: -5px; 
+            background: #ff4444;
+            color: white; 
+            font-size: 12px; 
+            width: 22px; 
+            height: 22px;
+            border-radius: 50%; 
+            display: none; 
+            align-items: center; 
+            justify-content: center;
+            border: 2px solid white; 
+            font-weight: bold;
+        }
+
+        /* Store Styles - Mobile Optimized */
+        .store-search-container {
+            max-width: 800px; 
+            margin: 20px auto;
+            padding: 0 15px;
+        }
+
+        .store-controls {
+            display: flex; 
+            gap: 8px; 
+            flex-wrap: wrap;
+            justify-content: center; 
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .category-filter {
+            background: var(--glass); 
+            border: 1px solid var(--border);
+            padding: 8px 15px; 
+            border-radius: 50px; 
+            cursor: pointer;
+            color: var(--text-color); 
+            transition: 0.3s;
+            font-size: 0.75rem; 
+            font-weight: bold;
+        }
+
+        .category-filter:hover {
+            border-color: var(--gold);
+            background: rgba(212, 175, 55, 0.1);
+        }
+
+        .category-filter.active {
+            background: var(--gold);
+            color: #000;
+        }
+
+        .category-filter i {
+            margin-left: 5px;
+        }
+
+        .results-count {
+            text-align: center;
+            color: #94a3b8;
+            font-size: 0.8rem;
+            margin: 15px 0;
+        }
+
+        /* Slider System - Mobile Optimized */
+        .store-header-modern {
+            max-width: 100%; 
+            margin: 15px auto;
+            background: var(--glass); 
+            border: 1px solid var(--border);
+            border-radius: 15px; 
+            padding: 12px 15px; 
+            cursor: pointer;
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center;
+            transition: 0.4s; 
+            backdrop-filter: blur(10px);
+        }
+
+        .store-header-modern h3 {
+            font-size: 1rem;
+            margin: 0;
+        }
+
+        .store-header-modern i {
+            margin-left: 8px;
+        }
+
+        .category-slider-container {
+            position: relative;
+            max-width: 100%;
+            margin: 15px auto;
+            padding: 0 45px;
+        }
+
+        .category-slider {
+            overflow: hidden;
+            position: relative;
+        }
+
+        .slider-wrapper {
+            display: flex;
+            gap: 15px;
+            transition: transform 0.5s ease;
+            padding: 15px 0;
+        }
+
+        .slider-product-card {
+            min-width: 220px;
+            flex-shrink: 0;
+            background: var(--glass);
+            border: 1px solid var(--border);
+            border-radius: 15px;
+            padding: 15px;
+            transition: 0.4s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        @media (min-width: 480px) {
+            .slider-product-card {
+                min-width: 240px;
+            }
+        }
+
+        @media (min-width: 768px) {
+            .slider-product-card {
+                min-width: 260px;
+                padding: 20px;
+            }
+        }
+
+        .slider-product-card::before {
+            content: '';
+            position: absolute;
+            top: 0; 
+            right: 0;
+            width: 50px; 
+            height: 50px;
+            background: linear-gradient(135deg, var(--gold), transparent);
+            opacity: 0.1;
+            border-radius: 0 15px 0 100%;
+        }
+
+        .slider-product-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--gold);
+            box-shadow: 0 10px 30px rgba(212, 175, 55, 0.3);
+        }
+
+        .product-icon {
+            font-size: 2rem;
+            color: var(--gold);
+            margin-bottom: 12px;
+            display: block;
+        }
+
+        .product-name {
+            font-size: 0.9rem;
+            font-weight: bold;
+            margin-bottom: 12px;
+            min-height: 45px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+
+        .add-to-cart-btn {
+            background: var(--glass);
+            border: 1px solid var(--gold);
+            color: var(--gold);
+            padding: 8px 18px;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: 0.3s;
+            font-weight: bold;
+            width: 100%;
+            font-size: 0.85rem;
+        }
+
+        .add-to-cart-btn:hover {
+            background: var(--gold);
+            color: #000;
+            transform: scale(1.05);
+        }
+
+        .add-to-cart-btn i {
+            margin-left: 5px;
+        }
+
+        .slider-nav-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 40px;
+            height: 40px;
+            background: var(--glass);
+            backdrop-filter: blur(10px);
+            border: 2px solid var(--gold);
+            border-radius: 50%;
+            color: var(--gold);
+            font-size: 1.2rem;
+            cursor: pointer;
+            z-index: 10;
+            transition: 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .slider-nav-btn:hover {
+            background: var(--gold);
+            color: #000;
+            transform: translateY(-50%) scale(1.1);
+        }
+
+        .slider-nav-btn.prev {
+            right: 0;
+        }
+
+        .slider-nav-btn.next {
+            left: 0;
+        }
+
+        .slider-nav-btn:disabled {
+            opacity: 0.3;
+            cursor: not-allowed;
+        }
+
+        .slider-nav-btn:disabled:hover {
+            background: var(--glass);
+            color: var(--gold);
+            transform: translateY(-50%);
+        }
+
+        /* Reviews Section */
+        .reviews-section {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 0 15px;
+        }
+
+        .reviews-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 15px;
+        }
+
+        @media (min-width: 640px) {
+            .reviews-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .reviews-grid {
+                grid-template-columns: repeat(3, 1fr);
+                gap: 20px;
+            }
+        }
+
+        .review-card {
+            background: var(--glass);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--border);
+            border-radius: 15px;
+            padding: 18px;
+            transition: 0.4s;
+        }
+
+        .review-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--gold);
+        }
+
+        .review-stars {
+            font-size: 1rem;
+            margin-bottom: 12px;
+        }
+
+        .review-text {
+            color: #cbd5e1;
+            line-height: 1.5;
+            margin-bottom: 15px;
+            font-size: 0.85rem;
+        }
+
+        .review-author {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--gold);
+            font-weight: bold;
+            font-size: 0.85rem;
+        }
+
+        .review-author i {
+            font-size: 1.2rem;
+        }
+
+        /* FAQ Section */
+        .faq-wrapper {
+            max-width: 800px;
+            margin: 40px auto;
+            padding: 0 15px;
+        }
+
+        .faq-container {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .faq-item {
+            background: var(--glass);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            overflow: hidden;
+            transition: 0.3s;
+        }
+
+        .faq-question {
+            padding: 15px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: bold;
+            transition: 0.3s;
+            font-size: 0.9rem;
+        }
+
+        .faq-question:hover {
+            background: rgba(212, 175, 55, 0.1);
+        }
+
+        .faq-question i {
+            color: var(--gold);
+            transition: 0.3s;
+        }
+
+        .faq-item.active .faq-question i {
+            transform: rotate(180deg);
+        }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+        }
+
+        .faq-item.active .faq-answer {
+            max-height: 200px;
+        }
+
+        .faq-answer p {
+            padding: 0 15px 15px;
+            color: #94a3b8;
+            line-height: 1.5;
+            font-size: 0.85rem;
+        }
+
+        /* Map Section */
+        .map-section {
+            max-width: 1000px;
+            margin: 40px auto;
+            padding: 0 15px;
+        }
+
+        .map-container {
+            margin-bottom: 15px;
+            border: 2px solid var(--border);
+            border-radius: 15px;
+            overflow: hidden;
+        }
+
+        .map-container iframe {
+            width: 100%;
+            height: 300px;
+        }
+
+        @media (min-width: 768px) {
+            .map-container iframe {
+                height: 400px;
+            }
+        }
+
+        .address-info {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 12px;
+            background: var(--glass);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            color: var(--gold);
+            font-weight: bold;
+            font-size: 0.85rem;
+        }
+
+        .address-info i {
+            font-size: 1.2rem;
+        }
+
+        /* Notification */
+        .notification {
+            position: fixed;
+            top: 80px;
+            right: -400px;
+            background: var(--gold);
+            color: #000;
+            padding: 12px 20px;
+            border-radius: 8px;
+            font-weight: bold;
+            box-shadow: 0 5px 20px rgba(212, 175, 55, 0.5);
+            z-index: 10000;
+            transition: 0.3s;
+            font-size: 0.85rem;
+        }
+
+        .notification.show {
+            right: 15px;
+        }
+
+        /* Footer */
+        .modern-footer {
+            margin: 30px auto 80px; 
+            max-width: 300px; 
+            padding: 12px;
+            background: var(--glass); 
+            border: 1px solid var(--border);
+            border-radius: 50px; 
+            backdrop-filter: blur(10px);
+            font-size: 0.9rem;
+        }
+
+        /* Animations */
+        @keyframes ticker { 
+            from { transform: translateX(100%); } 
+            to { transform: translateX(-100%); } 
+        }
+        
+        @keyframes shine { 
+            0% { background-position: -200%; } 
+            100% { background-position: 200%; } 
+        }
+        
+        @keyframes float { 
+            0%, 100% { transform: translateY(0); } 
+            50% { transform: translateY(-8px); } 
+        }
+        
+        @keyframes pulse-glow { 
+            0%, 100% { box-shadow: 0 0 5px var(--gold); } 
+            50% { box-shadow: 0 0 20px var(--gold); } 
+        }
+        
+        @keyframes whatsapp-pulse {
+            0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.7); }
+            70% { transform: scale(1.1); box-shadow: 0 0 0 15px rgba(37, 211, 102, 0); }
+            100% { transform: scale(1); }
+        }
+
+        @keyframes sheen {
+            0% { left: -150%; }
+            100% { left: 150%; }
+        }
+
+        #overlay { 
+            position: fixed; 
+            display: none; 
+            width: 100%; 
+            height: 100%; 
+            top: 0; 
+            left: 0; 
+            background: rgba(0,0,0,0.95); 
+            z-index: 2000; 
+            justify-content: center; 
+            align-items: center; 
+        }
+        
+        #overlay img { 
+            max-width: 90%; 
+            max-height: 90%;
+            border-radius: 15px; 
+            border: 2px solid var(--gold); 
+        }
+
+        /* Large Screen Optimizations */
+        @media (min-width: 1024px) {
+            .theme-toggle {
+                width: 50px;
+                height: 50px;
+                font-size: 1.5rem;
+            }
+
+            .lang-toggle {
+                height: 50px;
+                padding: 0 15px;
+                font-size: 1rem;
+            }
+
+            .back-to-main {
+                width: 60px;
+                height: 60px;
+                font-size: 1.8rem;
+            }
+
+            .hero-card {
+                padding: 35px;
+            }
+
+            .action-card {
+                padding: 40px 30px;
+            }
+
+            .action-icon {
+                width: 80px;
+                height: 80px;
+                font-size: 2.5rem;
+            }
+
+            .team-compact-img {
+                width: 80px;
+                height: 80px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <button class="theme-toggle" onclick="toggleTheme()"><i class="fas fa-adjust"></i></button>
+    <button class="lang-toggle" onclick="toggleLang()" id="langBtn">EN</button>
+    <div class="back-to-main" id="backBtn" onclick="showPage('page1')" title="الرجوع للرئيسية"><i class="fas fa-home"></i></div>
+
+    <div class="cursor-glow" id="cursorGlow"></div>
+    <div class="stars-container" id="stars"></div>
+
+    <div id="page1" class="page-content active">
+        <div class="promo-bar" data-ar="🔥 خصم خاص لعملاء الموقع على قطع الغيار الأصلية 🔥">🔥 خصم خاص لعملاء الموقع على قطع الغيار الأصلية 🔥</div>
+        <div class="ticker-wrap">
+            <div class="ticker-item" data-ar="✨ صيانة جميع أنواع المكانس والخلاطات والمراوح ✨">✨ صيانة جميع أنواع المكانس والخلاطات والمراوح ✨</div>
+            <div class="ticker-item" data-ar="⚡ شركة الإمام للأدوات الكهربائية ترحب بكم ⚡">⚡ شركة الإمام للأدوات الكهربائية ترحب بكم ⚡</div>
+        </div>
+
+        <!-- Hero Section -->
+        <div class="landing-hero">
+            <h1 data-ar="شركة الإمام لقطع الغيار وصيانة الأجهزة الكهربائية">شركة الإمام لقطع الغيار وصيانة الأجهزة الكهربائية</h1>
+            <div class="hero-card">
+                
+                <span class="name-main" data-ar="الأستاذ حمدي الإمام">الأستاذ حمدي الإمام</span>
+                <span class="name-son" data-ar="وولده المهندس / أحمد حمدي">وولده المهندس / أحمد حمدي</span>
+                
+                <!-- Contact Buttons -->
+                <div class="contact-buttons">
+                    <a href="tel:+201557323299" class="contact-btn phone-btn">
+                        <i class="fas fa-phone-alt"></i>
+                        <span>01557323299</span>
+                    </a>
+                    <a href="https://wa.me/201557323299" class="contact-btn whatsapp-btn" target="_blank">
+                        <i class="fab fa-whatsapp"></i>
+                        <span data-ar="واتساب">واتساب</span>
+                    </a>
+                </div>
+                
+                <div class="service-pill" data-ar="لصيانة جميع أنواع الأجهزة الكهربائية">لصيانة جميع أنواع الأجهزة الكهربائية</div>
+            </div>
+        </div>
+
+        <!-- Team Section Compact -->
+        <div class="team-compact-section">
+            <h2 style="color: var(--gold); font-size: 1.3rem; margin-bottom: 20px;" data-ar="فريق العمل المتخصص">👥 فريق العمل المتخصص</h2>
+            <div class="team-compact-grid">
+                <div class="team-compact-card reveal">
+                    <img src="hamdy.jpg" class="team-compact-img" alt="حمدي الإمام">
+                    <div class="team-compact-info">
+                        <h3 data-ar="أ/ حمدي الإمام">أ/ حمدي الإمام</h3>
+                        <p data-ar="مؤسس الشركة">مؤسس الشركة</p>
+                        <span class="team-badge"><i class="fas fa-star"></i> خبرة +25 عام</span>
+                    </div>
+                </div>
+                <div class="team-compact-card reveal">
+                    <img src="ahmed.jpg" class="team-compact-img" alt="أحمد حمدي">
+                    <div class="team-compact-info">
+                        <h3 data-ar="م/ أحمد حمدي">م/ أحمد حمدي</h3>
+                        <p data-ar="مهندس إلكترونيات">مهندس إلكترونيات</p>
+                        <span class="team-badge"><i class="fas fa-graduation-cap"></i> متخصص تقني</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Actions Section -->
+        <div class="landing-main-actions">
+            <div class="action-card" onclick="showPage('page2')">
+                <div class="action-icon">
+                    <i class="fas fa-tools"></i>
+                </div>
+                <h3 data-ar="قسم الخدمات والصيانة">قسم الخدمات والصيانة</h3>
+                <p data-ar="صيانة احترافية لجميع الأجهزة الكهربائية">صيانة احترافية لجميع الأجهزة الكهربائية</p>
+                <div class="action-arrow"><i class="fas fa-arrow-left"></i></div>
+            </div>
+
+            <div class="action-card" onclick="showPage('page3')">
+                <div class="action-icon" style="background: linear-gradient(135deg, #00b4d8, #0077b6);">
+                    <i class="fas fa-shopping-cart"></i>
+                </div>
+                <h3 data-ar="متجر قطع الغيار">متجر قطع الغيار</h3>
+                <p data-ar="أكثر من 80 قطعة غيار أصلية">أكثر من 80 قطعة غيار أصلية</p>
+                <div class="action-arrow"><i class="fas fa-arrow-left"></i></div>
+            </div>
+        </div>
+
+        <!-- Brands Ticker -->
+        <div class="brands-ticker-section">
+            <h2 style="color: var(--gold); font-size: 1.2rem; margin-bottom: 12px;" data-ar="الماركات التي نصونها">🔧 الماركات التي نصونها</h2>
+            <div class="brands-ticker-wrap">
+                <div class="brands-ticker-content">
+                    <span class="brand-item">⭐ TOSHIBA</span>
+                    <span class="brand-item">⭐ FRESH</span>
+                    <span class="brand-item">⭐ SAMSUNG</span>
+                    <span class="brand-item">⭐ MOULINEX</span>
+                    <span class="brand-item">⭐ PHILIPS</span>
+                    <span class="brand-item">⭐ TORNADO</span>
+                    <span class="brand-item">⭐ TOSHIBA</span>
+                    <span class="brand-item">⭐ FRESH</span>
+                    <span class="brand-item">⭐ SAMSUNG</span>
+                    <span class="brand-item">⭐ MOULINEX</span>
+                    <span class="brand-item">⭐ PHILIPS</span>
+                    <span class="brand-item">⭐ TORNADO</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Compact Info Bar -->
+        <div class="compact-info-bar">
+            <div class="info-item" onclick="showPage('page4')">
+                <i class="fas fa-star"></i>
+                <span data-ar="آراء العملاء">آراء العملاء</span>
+            </div>
+            <div class="info-item" onclick="showPage('page5')">
+                <i class="fas fa-question-circle"></i>
+                <span data-ar="الأسئلة الشائعة">الأسئلة الشائعة</span>
+            </div>
+            <div class="info-item" onclick="showPage('page6')">
+                <i class="fas fa-map-marker-alt"></i>
+                <span data-ar="موقعنا">موقعنا</span>
+            </div>
+        </div>
+
+        <!-- Social Links Footer -->
+        <div class="social-links-compact">
+            <a href="https://facebook.com" target="_blank"><i class="fab fa-facebook-f"></i></a>
+            <a href="https://instagram.com" target="_blank"><i class="fab fa-instagram"></i></a>
+            <a href="https://wa.me/201557323299" target="_blank"><i class="fab fa-whatsapp"></i></a>
+            <a href="tel:+201557323299"><i class="fas fa-phone-alt"></i></a>
+        </div>
+    </div>
+
+    <div id="page2" class="page-content">
+        <h2 style="color: var(--gold); margin-top: 30px;" data-ar="خدماتنا المتخصصة">خدماتنا المتخصصة</h2>
+        <div class="gallery">
+            <div class="glass-card reveal">
+                <i class="fas fa-broom" style="color:var(--gold); margin-bottom:12px;"></i>
+                <p data-ar="مكانس كهربائية">مكانس كهربائية</p>
+            </div>
+            <div class="glass-card reveal">
+                <i class="fas fa-fan" style="color:var(--gold); margin-bottom:12px;"></i>
+                <p data-ar="مراوح هواء">مراوح هواء</p>
+            </div>
+            <div class="glass-card reveal">
+                <i class="fas fa-tshirt" style="color:var(--gold); margin-bottom:12px;"></i>
+                <p data-ar="مكاوي ملابس">مكاوي ملابس</p>
+            </div>
+            <div class="glass-card reveal">
+                <i class="fas fa-blender" style="color:var(--gold); margin-bottom:12px;"></i>
+                <p data-ar="خلاطات ومحضرات">خلاطات ومحضرات</p>
+            </div>
+        </div>
+
+        <div class="faq-section">
+            <div class="hero-card" style="border-style: solid; max-width: 100%;">
+                <h2 data-ar="تتبع حالة جهازك" style="font-size: 1.2rem;">تتبع حالة جهازك</h2>
+                <div style="display: flex; gap: 8px; width: 100%; max-width: 400px; flex-wrap: wrap;">
+                    <input type="text" id="ticketId" class="form-input" placeholder="رقم الإيصال" style="flex: 1; min-width: 150px;">
+                    <button onclick="checkStatus()" class="phone-frame" style="width: auto; min-width: 100px;" data-ar="بحث">بحث</button>
+                </div>
+                <div id="statusResult" class="status-box"></div>
+            </div>
+        </div>
+
+        <div class="faq-section">
+            <div class="hero-card" style="border-style: solid; max-width: 100%;">
+                
+                <p style="font-size: 0.85rem; color: #cbd5e1;" data-ar="اختر العطل الشائع:">اختر العطل الشائع :</p>
+                <div id="quickTrouble" style="margin-bottom: 15px;">
+                    <button class="trouble-btn" onclick="setIssue('الجهاز لا يعمل تماماً')" data-ar="لا يعمل ❌">لا يعمل ❌</button>
+                    <button class="trouble-btn" onclick="setIssue('صوت عالي أو اهتزاز')" data-ar="صوت مزعج 🔊">صوت مزعج 🔊</button>
+                    <button class="trouble-btn" onclick="setIssue('رائحة شياط أو دخان')" data-ar="رائحة حرق 🔥">رائحة حرق 🔥</button>
+                    <button class="trouble-btn" onclick="setIssue('ضعف في الأداء أو الشفط')" data-ar="ضعف أداء 📉">ضعف أداء 📉</button>
+                </div>
+                <form id="bookingForm" style="width: 100%; text-align: right;" onsubmit="sendBookingToWhatsapp(event)">
+                    <label data-ar="الاسم بالكامل:" style="font-size: 0.85rem;">الاسم بالكامل:</label>
+                    <input type="text" class="form-input" required>
+                    
+                    <label data-ar="رقم التليفون:" style="font-size: 0.85rem;">رقم التليفون:</label>
+                    <input type="tel" class="form-input" required>
+                    
+                    <label data-ar="البلد / العنوان:" style="font-size: 0.85rem;">البلد / العنوان:</label>
+                    <input type="text" class="form-input" required>
+                    
+                    <label data-ar="نوع الجهاز:" style="font-size: 0.85rem;">نوع الجهاز:</label>
+                    <input type="text" class="form-input" required>
+                    
+                    <label data-ar="وصف العطل:" style="font-size: 0.85rem;">وصف العطل:</label>
+                    <textarea id="issueDesc" class="form-input" rows="3"></textarea>
+                    
+                    <button type="submit" class="phone-frame" style="width: 100%;" data-ar="إرسال طلب الحجز">إرسال طلب الحجز</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div id="page3" class="page-content">
+        <h2 style="color: var(--gold); margin-top: 30px; margin-bottom: 20px;" data-ar="متجر قطع الغيار المتكامل">متجر قطع الغيار المتكامل</h2>
+        
+        <div class="store-search-container">
+            <input type="text" id="storeSearch" class="form-input" onkeyup="filterStore()" placeholder="🔍 ابحث عن قطعة غيار..." style="font-size: 0.95rem; padding: 12px;">
+            
+            <div class="store-controls">
+                <button class="category-filter active" onclick="filterByCategory('all')" data-category="all">
+                    <i class="fas fa-th"></i> الكل
+                </button>
+                <button class="category-filter" onclick="filterByCategory('vacuum')" data-category="vacuum">
+                    <i class="fas fa-broom"></i> المكانس
+                </button>
+                <button class="category-filter" onclick="filterByCategory('fan')" data-category="fan">
+                    <i class="fas fa-fan"></i> المراوح
+                </button>
+                <button class="category-filter" onclick="filterByCategory('blender')" data-category="blender">
+                    <i class="fas fa-blender"></i> الخلاطات
+                </button>
+                <button class="category-filter" onclick="filterByCategory('iron')" data-category="iron">
+                    <i class="fas fa-tshirt"></i> المكاوي
+                </button>
+            </div>
+
+            <div class="results-count" id="resultsCount"></div>
+        </div>
+
+        <!-- قسم المكانس - سلايدر -->
+        <div class="store-header-modern">
+            <h3 data-ar="قسم المكانس"><i class="fas fa-broom"></i> قسم المكانس</h3>
+        </div>
+        <div class="category-slider-container" id="vacuumSlider">
+            <button class="slider-nav-btn prev" onclick="slideCategory('vacuum', 'next')"><i class="fas fa-chevron-right"></i></button>
+            <div class="category-slider">
+                <div class="slider-wrapper" id="vacuumWrapper">
+                    <!-- المنتجات ستضاف بالجافاسكريبت -->
+                </div>
+            </div>
+            <button class="slider-nav-btn next" onclick="slideCategory('vacuum', 'prev')"><i class="fas fa-chevron-left"></i></button>
+        </div>
+
+        <!-- قسم المراوح - سلايدر -->
+        <div class="store-header-modern" style="margin-top: 25px;">
+            <h3 data-ar="قسم المراوح"><i class="fas fa-fan"></i> قسم المراوح</h3>
+        </div>
+        <div class="category-slider-container" id="fanSlider">
+            <button class="slider-nav-btn prev" onclick="slideCategory('fan', 'next')"><i class="fas fa-chevron-right"></i></button>
+            <div class="category-slider">
+                <div class="slider-wrapper" id="fanWrapper">
+                    <!-- المنتجات ستضاف بالجافاسكريبت -->
+                </div>
+            </div>
+            <button class="slider-nav-btn next" onclick="slideCategory('fan', 'prev')"><i class="fas fa-chevron-left"></i></button>
+        </div>
+
+        <!-- قسم الخلاطات - سلايدر -->
+        <div class="store-header-modern" style="margin-top: 25px;">
+            <h3 data-ar="قسم الخلاطات"><i class="fas fa-blender"></i> قسم الخلاطات</h3>
+        </div>
+        <div class="category-slider-container" id="blenderSlider">
+            <button class="slider-nav-btn prev" onclick="slideCategory('blender', 'next')"><i class="fas fa-chevron-right"></i></button>
+            <div class="category-slider">
+                <div class="slider-wrapper" id="blenderWrapper">
+                    <!-- المنتجات ستضاف بالجافاسكريبت -->
+                </div>
+            </div>
+            <button class="slider-nav-btn next" onclick="slideCategory('blender', 'prev')"><i class="fas fa-chevron-left"></i></button>
+        </div>
+
+        <!-- قسم المكاوي - سلايدر -->
+        <div class="store-header-modern" style="margin-top: 25px;">
+            <h3 data-ar="قسم المكاوي"><i class="fas fa-tshirt"></i> قسم المكاوي</h3>
+        </div>
+        <div class="category-slider-container" id="ironSlider">
+            <button class="slider-nav-btn prev" onclick="slideCategory('iron', 'next')"><i class="fas fa-chevron-right"></i></button>
+            <div class="category-slider">
+                <div class="slider-wrapper" id="ironWrapper">
+                    <!-- المنتجات ستضاف بالجافاسكريبت -->
+                </div>
+            </div>
+            <button class="slider-nav-btn next" onclick="slideCategory('iron', 'prev')"><i class="fas fa-chevron-left"></i></button>
+        </div>
+    </div>
+
+    <div id="page4" class="page-content">
+        <h2 style="color: var(--gold); margin-top: 30px;">⭐ آراء عملائنا</h2>
+        <div class="reviews-section">
+            <div class="reviews-grid">
+                <div class="review-card reveal">
+                    <div class="review-stars">⭐⭐⭐⭐⭐</div>
+                    <p class="review-text">خدمة ممتازة وسعر مناسب. صلحوا المكنسة بتاعتي في نفس اليوم!</p>
+                    <div class="review-author"><i class="fas fa-user-circle"></i><span>محمد أحمد</span></div>
+                </div>
+                <div class="review-card reveal">
+                    <div class="review-stars">⭐⭐⭐⭐⭐</div>
+                    <p class="review-text">أمانة وصدق في التعامل. ناس محترمين جداً وشغل نضيف.</p>
+                    <div class="review-author"><i class="fas fa-user-circle"></i><span>فاطمة علي</span></div>
+                </div>
+                <div class="review-card reveal">
+                    <div class="review-stars">⭐⭐⭐⭐⭐</div>
+                    <p class="review-text">خبرة وكفاءة عالية. المهندس أحمد شاطر جداً في شغله.</p>
+                    <div class="review-author"><i class="fas fa-user-circle"></i><span>أحمد حسن</span></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="page5" class="page-content">
+        <h2 style="color: var(--gold); margin-top: 30px;">❓ الأسئلة الشائعة</h2>
+        <div class="faq-wrapper">
+            <div class="faq-container">
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFaq(this)">
+                        <span>كم تستغرق مدة الإصلاح؟</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>معظم الإصلاحات تتم في نفس اليوم. الحالات المعقدة قد تستغرق 2-3 أيام.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFaq(this)">
+                        <span>هل يوجد ضمان على الإصلاح؟</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>نعم، نوفر ضمان 3 أشهر على جميع أعمال الصيانة والقطع المستبدلة.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFaq(this)">
+                        <span>هل تتوفر خدمة الصيانة المنزلية؟</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>نعم، نوفر خدمة الصيانة المنزلية حسب نوع الجهاز والمنطقة. اتصل بنا للتفاصيل.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFaq(this)">
+                        <span>هل القطع أصلية؟</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>نعم، نستخدم قطع غيار أصلية من الوكلاء المعتمدين لضمان الجودة.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="page6" class="page-content">
+        <h2 style="color: var(--gold); margin-top: 30px;">📍 موقعنا</h2>
+        <div class="map-section">
+            <div class="map-container">
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3453.123!2d31.2357!3d30.0444!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMzDCsDAyJzM5LjgiTiAzMcKwMTQnMDguNSJF!5e0!3m2!1sen!2seg!4v1234567890" 
+                        style="border:0; border-radius: 15px;" 
+                        allowfullscreen="" 
+                        loading="lazy">
+                </iframe>
+            </div>
+            <div class="address-info">
+                <i class="fas fa-map-marked-alt"></i>
+                <span>البيلوق - شارع التأمين الصحي - القاهرة</span>
+            </div>
+            <div style="margin-top: 20px;">
+                <a href="tel:+201557323299" class="contact-btn phone-btn" style="display: inline-flex;">
+                    <i class="fas fa-phone-alt"></i>
+                    <span>اتصل بنا: 01557323299</span>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <footer class="modern-footer"><p>﴿ صَلِّ عَلَى النَّبِيِّ ﴾</p></footer>
+
+    <a href="javascript:void(0)" class="whatsapp-float" onclick="sendCartToWhatsapp()">
+        <i class="fab fa-whatsapp"></i>
+        <div class="cart-badge" id="cartCount">0</div>
+    </a>
+    
+    <div id="overlay" onclick="this.style.display='none'">
+        <img id="expandedImg">
+    </div>
+
+    <script>
+        let currentLang = 'ar'; 
+        let cart = [];
+        let currentCategory = 'all';
+        let sliderPositions = {
+            vacuum: 0,
+            fan: 0,
+            blender: 0,
+            iron: 0
+        };
+        let storeInitialized = false;
+
+        // بيانات المنتجات
+        const products = {
+            vacuum: [
+                {name: 'موتور توشيبا 1600 وات', code: 'VAC-001', icon: 'cog'},
+                {name: 'موتور فريش 1800 وات', code: 'VAC-002', icon: 'cog'},
+                {name: 'موتور سامسونج 2000 وات', code: 'VAC-003', icon: 'cog'},
+                {name: 'خرطوم مكنسة يونيفرسال', code: 'VAC-004', icon: 'plug'},
+                {name: 'كيس قماش مكنسة قابل للغسل', code: 'VAC-005', icon: 'shopping-bag'},
+                {name: 'فرشاة أرضيات كبيرة', code: 'VAC-006', icon: 'brush'},
+                {name: 'بوردة سرعات إلكترونية', code: 'VAC-007', icon: 'microchip'},
+                {name: 'فلتر هيبا HEPA أصلي', code: 'VAC-008', icon: 'filter'},
+                {name: 'عجلة مكنسة أمامية', code: 'VAC-009', icon: 'circle'},
+                {name: 'سلك كهرباء مكنسة 5 متر', code: 'VAC-010', icon: 'bolt'},
+                {name: 'فرشاة أثاث صغيرة', code: 'VAC-011', icon: 'paint-brush'},
+                {name: 'أنبوب تلسكوبي معدن', code: 'VAC-012', icon: 'arrows-alt-v'},
+                {name: 'كرسي تثبيت خرطوم', code: 'VAC-013', icon: 'grip-vertical'},
+                {name: 'حشية موتور مطاطية', code: 'VAC-014', icon: 'circle-notch'},
+                {name: 'مفتاح تشغيل On/Off', code: 'VAC-015', icon: 'power-off'},
+                {name: 'يد مسكة خرطوم', code: 'VAC-016', icon: 'hand-rock'},
+                {name: 'فلتر إسفنجي قابل للغسل', code: 'VAC-017', icon: 'water'},
+                {name: 'غطاء حماية موتور', code: 'VAC-018', icon: 'shield-alt'},
+                {name: 'رول لف سلك أوتوماتيك', code: 'VAC-019', icon: 'sync-alt'},
+                {name: 'فرشاة باركيه متخصصة', code: 'VAC-020', icon: 'home'}
+            ],
+            fan: [
+                {name: 'ريشة مروحة فريش 16 بوصة', code: 'FAN-001', icon: 'fan'},
+                {name: 'ريشة توشيبا 4 ريشة', code: 'FAN-002', icon: 'fan'},
+                {name: 'موتور مروحة سقف أصلي', code: 'FAN-003', icon: 'cog'},
+                {name: 'مكثف مروحة 2.5 ميكرو', code: 'FAN-004', icon: 'battery-half'},
+                {name: 'مفتاح سرعات حائط 5 سرعة', code: 'FAN-005', icon: 'sliders-h'},
+                {name: 'شبكة حماية مروحة معدن', code: 'FAN-006', icon: 'shield-alt'},
+                {name: 'ريشة سامسونج 18 بوصة', code: 'FAN-007', icon: 'fan'},
+                {name: 'موتور مروحة صندوق', code: 'FAN-008', icon: 'cube'},
+                {name: 'قاعدة مروحة أرضية ثقيلة', code: 'FAN-009', icon: 'anchor'},
+                {name: 'محور دوران ريشة', code: 'FAN-010', icon: 'sync'},
+                {name: 'ريموت كنترول مروحة', code: 'FAN-011', icon: 'broadcast-tower'},
+                {name: 'مفتاح تايمر أوتوماتيك', code: 'FAN-012', icon: 'clock'},
+                {name: 'عمود تعليق سقف معدني', code: 'FAN-013', icon: 'link'},
+                {name: 'غطاء أمامي شبكة بلاستيك', code: 'FAN-014', icon: 'circle'},
+                {name: 'مروحة كمبيوتر صغيرة 12 سم', code: 'FAN-015', icon: 'desktop'},
+                {name: 'بلف دواران يمين شمال', code: 'FAN-016', icon: 'exchange-alt'},
+                {name: 'حامل حائط قابل للتعديل', code: 'FAN-017', icon: 'arrows-alt'},
+                {name: 'صامولة تثبيت ريشة', code: 'FAN-018', icon: 'nut-bolt'},
+                {name: 'ريشة تورنيدو 5 ريشة', code: 'FAN-019', icon: 'fan'},
+                {name: 'مفتاح سلسلة سحب', code: 'FAN-020', icon: 'link'}
+            ],
+            blender: [
+                {name: 'شفشق مولينكس أصلي', code: 'BLN-001', icon: 'glass-whiskey'},
+                {name: 'طقم سكاكين خلاط ستانلس', code: 'BLN-002', icon: 'utensils'},
+                {name: 'كاوتشة خلاط جير', code: 'BLN-003', icon: 'circle'},
+                {name: 'موتور خلاط 400 وات', code: 'BLN-004', icon: 'cog'},
+                {name: 'برطمان زجاج خلاط 1.5 لتر', code: 'BLN-005', icon: 'wine-bottle'},
+                {name: 'غطاء برطمان بلاستيك', code: 'BLN-006', icon: 'hat-cowboy'},
+                {name: 'قاعدة خلاط بلاستيك', code: 'BLN-007', icon: 'layer-group'},
+                {name: 'مفتاح سرعات خلاط', code: 'BLN-008', icon: 'toggle-on'},
+                {name: 'كوب مطحنة قهوة', code: 'BLN-009', icon: 'coffee'},
+                {name: 'مصفاة عصير ستانلس', code: 'BLN-010', icon: 'filter'},
+                {name: 'يد خلاط يدوي كاملة', code: 'BLN-011', icon: 'hand-holding'},
+                {name: 'عصارة حمضيات', code: 'BLN-012', icon: 'lemon'},
+                {name: 'محضر طعام متعدد', code: 'BLN-013', icon: 'drum-steelpan'},
+                {name: 'سلك كهرباء خلاط', code: 'BLN-014', icon: 'plug'},
+                {name: 'قرص تقطيع خضار', code: 'BLN-015', icon: 'slash'},
+                {name: 'قرص برش جبن', code: 'BLN-016', icon: 'cheese'},
+                {name: 'موتور خلاط فيليبس', code: 'BLN-017', icon: 'cog'},
+                {name: 'حشية كاوتش برطمان', code: 'BLN-018', icon: 'ring'},
+                {name: 'وعاء بلاستيك 2 لتر', code: 'BLN-019', icon: 'box'},
+                {name: 'فرشاة تنظيف سكاكين', code: 'BLN-020', icon: 'brush'}
+            ],
+            iron: [
+                {name: 'قاعدة مكواة تفلون', code: 'IRN-001', icon: 'square'},
+                {name: 'قاعدة سيراميك مكواة', code: 'IRN-002', icon: 'th-large'},
+                {name: 'ثيرموستات حرارة', code: 'IRN-003', icon: 'thermometer-half'},
+                {name: 'هيتر تسخين مكواة', code: 'IRN-004', icon: 'fire'},
+                {name: 'خزان ماء مكواة بخار', code: 'IRN-005', icon: 'tint'},
+                {name: 'مفتاح بخار مكواة', code: 'IRN-006', icon: 'cloud'},
+                {name: 'سلك كهرباء مكواة مرن', code: 'IRN-007', icon: 'grip-lines'},
+                {name: 'يد مقبض مكواة', code: 'IRN-008', icon: 'hand-rock'},
+                {name: 'مضخة بخار مكواة', code: 'IRN-009', icon: 'water'},
+                {name: 'لمبة بيان مكواة', code: 'IRN-010', icon: 'lightbulb'},
+                {name: 'حشية جلدة قاعدة', code: 'IRN-011', icon: 'border-style'},
+                {name: 'غطاء خزان ماء', code: 'IRN-012', icon: 'hat-cowboy'},
+                {name: 'صمام أمان بخار', code: 'IRN-013', icon: 'shield-alt'},
+                {name: 'فيوز حماية حراري', code: 'IRN-014', icon: 'exclamation-triangle'},
+                {name: 'مكواة بخار عمودي كامل', code: 'IRN-015', icon: 'arrows-alt-v'},
+                {name: 'فرشاة تنظيف قاعدة', code: 'IRN-016', icon: 'brush'},
+                {name: 'مكواة سفر صغيرة', code: 'IRN-017', icon: 'suitcase'},
+                {name: 'قاعدة راحة مكواة', code: 'IRN-018', icon: 'couch'},
+                {name: 'منظم حرارة رقمي', code: 'IRN-019', icon: 'tachometer-alt'},
+                {name: 'كابل توصيل مكواة بخار', code: 'IRN-020', icon: 'link'}
+            ]
+        };
+
+        // تحميل المنتجات عند فتح الصفحة
+        function initializeStore() {
+            if(storeInitialized) return;
+            
+            Object.keys(products).forEach(category => {
+                const wrapper = document.getElementById(`${category}Wrapper`);
+                if(!wrapper) return;
+                
+                wrapper.innerHTML = '';
+                products[category].forEach(product => {
+                    const card = document.createElement('div');
+                    card.className = 'slider-product-card';
+                    card.innerHTML = `
+                        <i class="fas fa-${product.icon} product-icon"></i>
+                        <div class="product-name">${product.name}</div>
+                        <button class="add-to-cart-btn" onclick="addToCart('${product.name}')">
+                            <i class="fas fa-cart-plus"></i> إضافة للسلة
+                        </button>
+                    `;
+                    wrapper.appendChild(card);
+                });
+            });
+            storeInitialized = true;
+        }
+
+        // السلايدر
+        function slideCategory(category, direction) {
+            const wrapper = document.getElementById(`${category}Wrapper`);
+            const container = wrapper.parentElement.parentElement;
+            const containerWidth = container.offsetWidth - 90; // minus padding for buttons
+            const cardWidth = 220 + 15; // card width + gap for mobile
+            const visibleCards = Math.floor(containerWidth / cardWidth);
+            const maxPosition = Math.max(0, products[category].length - visibleCards);
+            
+            if(direction === 'next') {
+                sliderPositions[category] = Math.min(sliderPositions[category] + 1, maxPosition);
+            } else {
+                sliderPositions[category] = Math.max(sliderPositions[category] - 1, 0);
+            }
+            
+            wrapper.style.transform = `translateX(${sliderPositions[category] * cardWidth}px)`;
+            
+            // تحديث حالة الأزرار
+            const prevBtn = container.querySelector('.slider-nav-btn.prev');
+            const nextBtn = container.querySelector('.slider-nav-btn.next');
+            
+            if(prevBtn) prevBtn.disabled = sliderPositions[category] === 0;
+            if(nextBtn) nextBtn.disabled = sliderPositions[category] >= maxPosition;
+        }
+
+        function toggleLang() { 
+            currentLang = currentLang === 'ar' ? 'en' : 'ar';
+            const langBtn = document.getElementById('langBtn');
+            
+            if(currentLang === 'en') {
+                langBtn.textContent = 'AR';
+                document.documentElement.setAttribute('dir', 'ltr');
+                document.documentElement.setAttribute('lang', 'en');
+                
+                document.querySelectorAll('[data-ar]').forEach(element => {
+                    const arText = element.getAttribute('data-ar');
+                    if(!element.hasAttribute('data-en')) {
+                        element.setAttribute('data-en', element.textContent);
+                    }
+                    const translations = {
+                        'شركة الإمام لقطع الغيار وصيانة الأجهزة الكهربائية': 'Al-Imam Company for Spare Parts & Electrical Appliances',
+                        'الأستاذ حمدي الإمام': 'Mr. Hamdy Al-Imam',
+                        'وولده المهندس / أحمد حمدي': 'And his son Eng. Ahmed Hamdy',
+                        'لصيانة جميع أنواع الأجهزة الكهربائية': 'Maintenance of all electrical appliances',
+                        'فريق العمل المتخصص': 'Specialized Team',
+                        'أ/ حمدي الإمام': 'Mr. Hamdy Al-Imam',
+                        'مؤسس الشركة': 'Company Founder',
+                        'م/ أحمد حمدي': 'Eng. Ahmed Hamdy',
+                        'مهندس إلكترونيات': 'Electronics Engineer',
+                        'قسم الخدمات والصيانة': 'Services & Maintenance',
+                        'صيانة احترافية لجميع الأجهزة الكهربائية': 'Professional maintenance',
+                        'متجر قطع الغيار': 'Spare Parts Store',
+                        'أكثر من 80 قطعة غيار أصلية': '80+ original spare parts',
+                        'الماركات التي نصونها': 'Brands We Service',
+                        'خدماتنا المتخصصة': 'Our Services',
+                        'مكانس كهربائية': 'Vacuum Cleaners',
+                        'مراوح هواء': 'Fans',
+                        'مكاوي ملابس': 'Irons',
+                        'خلاطات ومحضرات': 'Blenders',
+                        'قسم المكانس': 'Vacuum Section',
+                        'قسم المراوح': 'Fans Section',
+                        'قسم الخلاطات': 'Blenders Section',
+                        'قسم المكاوي': 'Irons Section',
+                        'متجر قطع الغيار المتكامل': 'Complete Spare Parts Store',
+                        'الكل': 'All',
+                        'المكانس': 'Vacuums',
+                        'المراوح': 'Fans',
+                        'الخلاطات': 'Blenders',
+                        'المكاوي': 'Irons',
+                        'واتساب': 'WhatsApp',
+                        'آراء العملاء': 'Reviews',
+                        'الأسئلة الشائعة': 'FAQ',
+                        'موقعنا': 'Location',
+                        'تتبع حالة جهازك': 'Track Your Device',
+                        'بحث': 'Search',
+                        'اختر العطل الشائع:': 'Select common issue:',
+                        'لا يعمل ❌': 'Not Working ❌',
+                        'صوت مزعج 🔊': 'Noise 🔊',
+                        'رائحة حرق 🔥': 'Burning 🔥',
+                        'ضعف أداء 📉': 'Poor Performance 📉',
+                        'الاسم بالكامل:': 'Full Name:',
+                        'رقم التليفون:': 'Phone Number:',
+                        'البلد / العنوان:': 'Country / Address:',
+                        'نوع الجهاز:': 'Device Type:',
+                        'وصف العطل:': 'Issue Description:',
+                        'إرسال طلب الحجز': 'Send Booking Request'
+                    };
+                    
+                    const translation = translations[arText];
+                    if(translation) {
+                        element.textContent = translation;
+                    }
+                });
+            } else {
+                langBtn.textContent = 'EN';
+                document.documentElement.setAttribute('dir', 'rtl');
+                document.documentElement.setAttribute('lang', 'ar');
+                
+                document.querySelectorAll('[data-ar]').forEach(element => {
+                    element.textContent = element.getAttribute('data-ar');
+                });
+            }
+        }
+
+        function showPage(pageId) {
+            document.querySelectorAll('.page-content').forEach(p => p.classList.remove('active'));
+            document.getElementById(pageId).classList.add('active');
+            document.getElementById('backBtn').style.display = pageId === 'page1' ? 'none' : 'flex';
+            
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+            
+            if(pageId === 'page3') {
+                initializeStore();
+            }
+        }
+
+        function toggleTheme() { 
+            document.body.classList.toggle('light-mode'); 
+        }
+
+        function toggleFaq(element) {
+            const faqItem = element.parentElement;
+            const isActive = faqItem.classList.contains('active');
+            
+            document.querySelectorAll('.faq-item').forEach(item => {
+                item.classList.remove('active');
+            });
+            
+            if(!isActive) {
+                faqItem.classList.add('active');
+            }
+        }
+
+        function filterByCategory(category) {
+            currentCategory = category;
+            document.querySelectorAll('.category-filter').forEach(btn => btn.classList.remove('active'));
+            event.target.closest('.category-filter').classList.add('active');
+            
+            const categories = ['vacuum', 'fan', 'blender', 'iron'];
+            
+            if(category === 'all') {
+                categories.forEach(cat => {
+                    const slider = document.getElementById(`${cat}Slider`);
+                    const header = slider ? slider.previousElementSibling : null;
+                    if(slider) slider.style.display = 'block';
+                    if(header) header.style.display = 'flex';
+                });
+            } else {
+                categories.forEach(cat => {
+                    const slider = document.getElementById(`${cat}Slider`);
+                    const header = slider ? slider.previousElementSibling : null;
+                    if(cat === category) {
+                        if(slider) slider.style.display = 'block';
+                        if(header) header.style.display = 'flex';
+                    } else {
+                        if(slider) slider.style.display = 'none';
+                        if(header) header.style.display = 'none';
+                    }
+                });
+            }
+        }
+
+        function filterStore() {
+            const input = document.getElementById('storeSearch').value.toLowerCase();
+            
+            if(input === '') {
+                storeInitialized = false;
+                initializeStore();
+                return;
+            }
+            
+            Object.keys(products).forEach(category => {
+                const wrapper = document.getElementById(`${category}Wrapper`);
+                if(!wrapper) return;
+                
+                wrapper.innerHTML = '';
+                
+                const filtered = products[category].filter(p => 
+                    p.name.toLowerCase().includes(input) || p.code.toLowerCase().includes(input)
+                );
+                
+                filtered.forEach(product => {
+                    const card = document.createElement('div');
+                    card.className = 'slider-product-card';
+                    card.innerHTML = `
+                        <i class="fas fa-${product.icon} product-icon"></i>
+                        <div class="product-name">${product.name}</div>
+                        <button class="add-to-cart-btn" onclick="addToCart('${product.name}')">
+                            <i class="fas fa-cart-plus"></i> إضافة للسلة
+                        </button>
+                    `;
+                    wrapper.appendChild(card);
+                });
+            });
+        }
+
+        function addToCart(item) {
+            cart.push(item);
+            const badge = document.getElementById('cartCount');
+            badge.style.display = 'flex';
+            badge.innerText = cart.length;
+            
+            showNotification(`✅ تمت الإضافة: ${item}`);
+            
+            event.target.style.background = 'var(--gold)';
+            event.target.style.color = '#000';
+            event.target.innerHTML = '<i class="fas fa-check"></i> تمت الإضافة';
+            
+            setTimeout(() => {
+                event.target.style.background = '';
+                event.target.style.color = '';
+                event.target.innerHTML = '<i class="fas fa-cart-plus"></i> إضافة للسلة';
+            }, 1500);
+        }
+
+        function showNotification(message) {
+            const notification = document.createElement('div');
+            notification.className = 'notification';
+            notification.textContent = message;
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.classList.add('show');
+            }, 10);
+            
+            setTimeout(() => {
+                notification.classList.remove('show');
+                setTimeout(() => {
+                    notification.remove();
+                }, 300);
+            }, 3000);
+        }
+
+        function sendCartToWhatsapp() {
+            const phone = "201557323299";
+            const message = cart.length === 0 ? "السلام عليكم، أريد الاستفسار عن قطع الغيار" : `طلب قطع غيار:\n━━━━━━━━━━━━━━\n${cart.map((item, i) => `${i+1}. ${item}`).join('\n')}\n━━━━━━━━━━━━━━\nإجمالي القطع: ${cart.length}`;
+            window.open(`https://wa.me/${phone}?text=${encodeURIComponent(message)}`, '_blank');
+        }
+
+        function setIssue(text) { 
+            document.getElementById('issueDesc').value = text;
+            document.querySelectorAll('.trouble-btn').forEach(btn => btn.classList.remove('selected'));
+            event.target.classList.add('selected');
+        }
+
+        function sendBookingToWhatsapp(event) {
+            event.preventDefault();
+            const inputs = event.target.querySelectorAll('.form-input');
+            const msg = `━━━ طلب حجز صيانة ━━━\n\n👤 الاسم: ${inputs[0].value}\n📱 التليفون: ${inputs[1].value}\n📍 العنوان: ${inputs[2].value}\n🔧 نوع الجهاز: ${inputs[3].value}\n⚠️ العطل: ${inputs[4].value}`;
+            window.open(`https://wa.me/201557323299?text=${encodeURIComponent(msg)}`, '_blank');
+        }
+
+        function checkStatus() {
+            const id = document.getElementById('ticketId').value;
+            const res = document.getElementById('statusResult');
+            res.style.display = 'block';
+            
+            if(id === "101") {
+                res.innerHTML = "✅ الجهاز جاهز للاستلام";
+                res.style.borderColor = '#10b981';
+            } else if(id === "102") {
+                res.innerHTML = "🔧 جاري الصيانة";
+                res.style.borderColor = '#f59e0b';
+            } else {
+                res.innerHTML = "❌ رقم غير موجود";
+                res.style.borderColor = '#ef4444';
+            }
+        }
+
+        // Cursor glow effect (desktop only)
+        if(window.innerWidth >= 768) {
+            document.addEventListener('mousemove', (e) => {
+                const glow = document.getElementById('cursorGlow');
+                if(glow) { 
+                    glow.style.left = e.clientX + 'px'; 
+                    glow.style.top = e.clientY + 'px'; 
+                }
+            });
+        }
+
+        // Intersection Observer for reveal animations
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => { 
+                if (entry.isIntersecting) entry.target.classList.add('reveal'); 
+            });
+        }, {
+            threshold: 0.1
+        });
+        
+        document.querySelectorAll('.glass-card, .team-compact-card, .review-card').forEach(card => observer.observe(card));
+        
+        // Initialize store when needed
+        document.addEventListener('DOMContentLoaded', () => {
+            // Store will be initialized when page3 is shown
+        });
+    </script>
+</body>
+</html>
